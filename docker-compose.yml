@@ -1,0 +1,14 @@
+services:
+  xray-gw:
+    image: ${XRAY_IMAGE:-ghcr.io/xtls/xray-core:latest}
+    container_name: ${XRAY_CONTAINER_NAME:-xray-gw}
+    network_mode: host
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./config.json:/etc/xray/config.json:ro
+    command: ["run", "-c", "/etc/xray/config.json"]

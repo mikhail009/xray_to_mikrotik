@@ -1,0 +1,13 @@
+[Unit]
+Description=Xray transparent gateway bootstrap
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/xray-mikrotik-gateway
+ExecStart=/usr/bin/bash -lc 'cd /opt/xray-mikrotik-gateway && ./setup.sh apply && docker compose up -d'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
